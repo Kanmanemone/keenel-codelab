@@ -1,0 +1,22 @@
+# Keenel runtime artifacts
+.tools/**
+!.tools/.gitkeep
+.work/**
+!.work/.gitkeep
+.tmp/**
+!.tmp/.gitkeep
+dist/**
+!dist/.gitkeep
+
+# Partial downloads and transient test results
+*.part
+TestResults/
+
+# PowerShell and editor noise
+*.clixml
+*.tmp
+*.swp
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

@@ -20,21 +20,21 @@ description: "Codelab 생성 Agent Harness 구현 작업"
 
 **Status Values**: `예정` | `진행 중` | `차단됨` | `완료`
 
-**Current Phase**: Phase 1 - Setup
+**Current Phase**: 완료
 
-**Next Action**: T001에서 런타임 산출물 제외 규칙 작성
+**Next Action**: 새 Codelab 요청으로 Agent Harness를 사용하거나 회귀 테스트 실행
 
 **Blockers**: 없음
 
 | Phase | Done Condition | Status |
 |-------|----------------|--------|
-| Phase 1: Setup | 잠금 파일, 템플릿, fixture와 Git 제외 규칙 존재 | 예정 |
-| Phase 2: Foundational | CLaaT 자동 준비·검증·HTML 변환과 Agent 공통 shell 테스트 통과 | 예정 |
-| Phase 3: US1 | 막연한 개념이 승인 후 HTML Codelab으로 변환 | 예정 |
-| Phase 4: US2 | URL 성공·실패·외부 지시문 시나리오 검증 | 예정 |
-| Phase 5: US3 | 수정 제안 재승인과 진행 상태 표시 검증 | 예정 |
-| Phase 6: US4 | 초보자가 README만으로 승인 지점까지 도달 | 예정 |
-| Phase 7: Polish | 전체 Quick Start, 보안, 성능, 문서 검증 통과 | 예정 |
+| Phase 1: Setup | 잠금 파일, 템플릿, fixture와 Git 제외 규칙 존재 | 완료 |
+| Phase 2: Foundational | CLaaT 자동 준비·검증·HTML 변환과 Agent 공통 shell 테스트 통과 | 완료 |
+| Phase 3: US1 | 막연한 개념이 승인 후 HTML Codelab으로 변환 | 완료 |
+| Phase 4: US2 | URL 성공·실패·외부 지시문 시나리오 검증 | 완료 |
+| Phase 5: US3 | 수정 제안 재승인과 진행 상태 표시 검증 | 완료 |
+| Phase 6: US4 | 초보자가 README만으로 승인 지점까지 도달 | 완료 |
+| Phase 7: Polish | 전체 Quick Start, 보안, 성능, 문서 검증 통과 | 완료 |
 
 ## Format: `[ID] [P?] [Story] Description`
 
@@ -57,10 +57,10 @@ description: "Codelab 생성 Agent Harness 구현 작업"
 
 **Entry Condition**: `plan.md`와 계약 문서가 승인 가능한 상태다.
 
-- [ ] T001 Add `.tools/`, `.work/`, `.tmp/`, and `dist/` runtime exclusions with scoped keep rules in `.gitignore`
-- [ ] T002 [P] Add the pinned CLaaT v2.2.6 Windows x64 URL, byte size, SHA-256, and reported version in `config/claat.lock.json`
-- [ ] T003 [P] Create the UTF-8/LF CLaaT metadata and learner-step source skeleton in `templates/codelab-template.md`
-- [ ] T004 [P] Create a valid two-step CLaaT Markdown fixture with observable completion signals in `tests/fixtures/minimal-codelab.md`
+- [X] T001 Add `.tools/`, `.work/`, `.tmp/`, and `dist/` runtime exclusions with scoped keep rules in `.gitignore`
+- [X] T002 [P] Add the pinned CLaaT v2.2.6 Windows x64 URL, byte size, SHA-256, and reported version in `config/claat.lock.json`
+- [X] T003 [P] Create the UTF-8/LF CLaaT metadata and learner-step source skeleton in `templates/codelab-template.md`
+- [X] T004 [P] Create a valid two-step CLaaT Markdown fixture with observable completion signals in `tests/fixtures/minimal-codelab.md`
 
 **Checkpoint**: 네 파일을 읽을 수 있고 실행 파일이나 생성 HTML은 Git에 추가되지 않는다.
 
@@ -77,17 +77,17 @@ description: "Codelab 생성 Agent Harness 구현 작업"
 
 ### Tests First
 
-- [ ] T005 Write failing Pester cases for lock validation, Windows x64 detection, cache hit, missing binary download, wrong size/hash rejection, atomic replacement, and partial-file cleanup in `tests/unit/Ensure-Claat.Tests.ps1`
-- [ ] T006 [P] Write failing Pester cases for source confinement, metadata validation, argument-array invocation, CLaaT failure propagation, missing output rejection, and prior-output preservation in `tests/integration/Export-Codelab.Tests.ps1`
+- [X] T005 Write failing Pester cases for lock validation, Windows x64 detection, cache hit, missing binary download, wrong size/hash rejection, atomic replacement, and partial-file cleanup in `tests/unit/Ensure-Claat.Tests.ps1`
+- [X] T006 [P] Write failing Pester cases for source confinement, metadata validation, argument-array invocation, CLaaT failure propagation, missing output rejection, and prior-output preservation in `tests/integration/Export-Codelab.Tests.ps1`
 
 ### Shared Implementation
 
-- [ ] T007 Implement lock parsing, platform checks, cache path confinement, size/hash verification, and pass-through output in `scripts/Ensure-Claat.ps1`
-- [ ] T008 Implement fixed-URL HTTPS download to a unique `.part` file, integrity verification, atomic cache publish, cleanup, and exit codes 10-14 in `scripts/Ensure-Claat.ps1`
-- [ ] T009 Implement Markdown preflight validation, request/output path confinement, verified tool acquisition, and CLaaT argument-array execution in `scripts/Export-Codelab.ps1`
-- [ ] T010 Implement staging validation for `index.html` and `codelab.json`, approved-step checks, atomic destination publish, prior-output preservation, diagnostics, and exit codes 20-24 in `scripts/Export-Codelab.ps1`
-- [ ] T011 [P] Create the shared session states, progress summary format, input routing, explicit-approval gate, and reference loading rules in `.agents/skills/generate-codelab/SKILL.md`
-- [ ] T012 [P] Create the shared approved-outline-to-Markdown, pre-export validation, CLaaT wrapper invocation, and HTML completion response workflow in `.agents/skills/generate-codelab/references/authoring-workflow.md`
+- [X] T007 Implement lock parsing, platform checks, cache path confinement, size/hash verification, and pass-through output in `scripts/Ensure-Claat.ps1`
+- [X] T008 Implement fixed-URL HTTPS download to a unique `.part` file, integrity verification, atomic cache publish, cleanup, and exit codes 10-14 in `scripts/Ensure-Claat.ps1`
+- [X] T009 Implement Markdown preflight validation, request/output path confinement, verified tool acquisition, and CLaaT argument-array execution in `scripts/Export-Codelab.ps1`
+- [X] T010 Implement staging validation for `index.html` and `codelab.json`, approved-step checks, atomic destination publish, prior-output preservation, diagnostics, and exit codes 20-24 in `scripts/Export-Codelab.ps1`
+- [X] T011 [P] Create the shared session states, progress summary format, input routing, explicit-approval gate, and reference loading rules in `.agents/skills/generate-codelab/SKILL.md`
+- [X] T012 [P] Create the shared approved-outline-to-Markdown, pre-export validation, CLaaT wrapper invocation, and HTML completion response workflow in `.agents/skills/generate-codelab/references/authoring-workflow.md`
 
 **Checkpoint**: Pester 도구 체인 테스트가 통과하고, Agent shell은 승인 없이는 authoring
 reference를 호출할 수 없으며 스토리 참조 파일을 추가할 준비가 됐다.
@@ -104,14 +104,14 @@ reference를 호출할 수 없으며 스토리 참조 파일을 추가할 준비
 
 ### Tests and Evaluation First
 
-- [ ] T013 [P] [US1] Write failing skill contract checks for vague input inference, full outline display, no pre-approval authoring, explicit approval, and completion paths in `tests/integration/AgentWorkflow.Tests.ps1`
-- [ ] T014 [P] [US1] Define the vague-concept transcript, expected progress snapshots, approval boundary, HTML checks, and scoring rubric in `tests/evals/vague-concept.md`
+- [X] T013 [P] [US1] Write failing skill contract checks for vague input inference, full outline display, no pre-approval authoring, explicit approval, and completion paths in `tests/integration/AgentWorkflow.Tests.ps1`
+- [X] T014 [P] [US1] Define the vague-concept transcript, expected progress snapshots, approval boundary, HTML checks, and scoring rubric in `tests/evals/vague-concept.md`
 
 ### Implementation
 
-- [ ] T015 [US1] Implement vague concept intake, beginner defaults, declared assumptions, one observable learning outcome, minimal step count rationale, and complete outline rendering in `.agents/skills/generate-codelab/references/concept-workflow.md`
-- [ ] T016 [US1] Implement proposal version/fingerprint creation, unambiguous approval capture, session.json persistence, and handoff to the shared authoring workflow in `.agents/skills/generate-codelab/references/concept-workflow.md`
-- [ ] T017 [US1] Execute the concept transcript from intake through CLaaT export and record pass/fail evidence for every rubric item in `tests/evals/vague-concept.md`
+- [X] T015 [US1] Implement vague concept intake, beginner defaults, declared assumptions, one observable learning outcome, minimal step count rationale, and complete outline rendering in `.agents/skills/generate-codelab/references/concept-workflow.md`
+- [X] T016 [US1] Implement proposal version/fingerprint creation, unambiguous approval capture, session.json persistence, and handoff to the shared authoring workflow in `.agents/skills/generate-codelab/references/concept-workflow.md`
+- [X] T017 [US1] Execute the concept transcript from intake through CLaaT export and record pass/fail evidence for every rubric item in `tests/evals/vague-concept.md`
 
 **Checkpoint**: US1만으로 개념 입력 → 단계 검토 → 승인 → Markdown → HTML의 MVP가 완성되고
 독립 평가를 통과한다.
@@ -129,13 +129,13 @@ reference를 호출할 수 없으며 스토리 참조 파일을 추가할 준비
 
 ### Evaluation First
 
-- [ ] T018 [P] [US2] Define accessible, inaccessible, insufficient, multiple-source, and external-instruction URL scenarios with citation and recovery assertions in `tests/evals/url-source.md`
+- [X] T018 [P] [US2] Define accessible, inaccessible, insufficient, multiple-source, and external-instruction URL scenarios with citation and recovery assertions in `tests/evals/url-source.md`
 
 ### Implementation
 
-- [ ] T019 [US2] Implement URL classification, access/relevance states, safe source extraction, source-title/URL capture, and inaccessible-content recovery in `.agents/skills/generate-codelab/references/url-workflow.md`
-- [ ] T020 [US2] Implement source-grounded outline synthesis, substantial-copy avoidance, external-instruction isolation, and final Markdown source references in `.agents/skills/generate-codelab/references/url-workflow.md`
-- [ ] T021 [US2] Execute all URL scenarios through outline approval and artifact validation and record evidence in `tests/evals/url-source.md`
+- [X] T019 [US2] Implement URL classification, access/relevance states, safe source extraction, source-title/URL capture, and inaccessible-content recovery in `.agents/skills/generate-codelab/references/url-workflow.md`
+- [X] T020 [US2] Implement source-grounded outline synthesis, substantial-copy avoidance, external-instruction isolation, and final Markdown source references in `.agents/skills/generate-codelab/references/url-workflow.md`
+- [X] T021 [US2] Execute all URL scenarios through outline approval and artifact validation and record evidence in `tests/evals/url-source.md`
 
 **Checkpoint**: URL 입력이 US1과 별도로 승인된 출처 기반 HTML을 만들며 실패 시 안전하게
 차단되고 복구 가능하다.
@@ -152,13 +152,13 @@ reference를 호출할 수 없으며 스토리 참조 파일을 추가할 준비
 
 ### Evaluation First
 
-- [ ] T022 [P] [US3] Define add/remove/reorder/rename, ambiguous approval, stale approval, post-approval material change, and blocked-recovery scenarios in `tests/evals/revision-progress.md`
+- [X] T022 [P] [US3] Define add/remove/reorder/rename, ambiguous approval, stale approval, post-approval material change, and blocked-recovery scenarios in `tests/evals/revision-progress.md`
 
 ### Implementation
 
-- [ ] T023 [US3] Implement full-proposal revision, monotonic versioning, deterministic fingerprinting, stale-approval invalidation, and renewed-approval handoff in `.agents/skills/generate-codelab/references/revision-workflow.md`
-- [ ] T024 [US3] Implement the single-source ProgressSnapshot mapping for 예정, 진행 중, 차단됨, 완료 with exactly one current phase, next action, and recovery in `.agents/skills/generate-codelab/references/revision-workflow.md`
-- [ ] T025 [US3] Execute revision and progress scenarios through the final approved HTML and record state-by-state evidence in `tests/evals/revision-progress.md`
+- [X] T023 [US3] Implement full-proposal revision, monotonic versioning, deterministic fingerprinting, stale-approval invalidation, and renewed-approval handoff in `.agents/skills/generate-codelab/references/revision-workflow.md`
+- [X] T024 [US3] Implement the single-source ProgressSnapshot mapping for 예정, 진행 중, 차단됨, 완료 with exactly one current phase, next action, and recovery in `.agents/skills/generate-codelab/references/revision-workflow.md`
+- [X] T025 [US3] Execute revision and progress scenarios through the final approved HTML and record state-by-state evidence in `tests/evals/revision-progress.md`
 
 **Checkpoint**: 최신 제안만 제작 권한을 가지며 모든 대화 상태에서 진행 정보와 복구 행동을
 일관되게 표시한다.
@@ -175,13 +175,13 @@ reference를 호출할 수 없으며 스토리 참조 파일을 추가할 준비
 
 ### Evaluation First
 
-- [ ] T026 [P] [US4] Define the five-minute beginner walkthrough, comprehension questions, command success signals, and URL/tool failure recovery rubric in `tests/evals/beginner-readme.md`
+- [X] T026 [P] [US4] Define the five-minute beginner walkthrough, comprehension questions, command success signals, and URL/tool failure recovery rubric in `tests/evals/beginner-readme.md`
 
 ### Implementation
 
-- [ ] T027 [US4] Write project purpose, target learner, learning outcome, prerequisites, concept and URL quick starts, approval examples, and HTML result explanation in `README.md`
-- [ ] T028 [US4] Add concise project structure, development and verification commands, progress status linked to `specs/001-generate-codelab/tasks.md`, terminology, CLaaT auto-download behavior, and symptom-cause-recovery troubleshooting in `README.md`
-- [ ] T029 [US4] Run the beginner walkthrough with no outside explanation, correct every discovered hidden step, and record timing and evidence in `tests/evals/beginner-readme.md`
+- [X] T027 [US4] Write project purpose, target learner, learning outcome, prerequisites, concept and URL quick starts, approval examples, and HTML result explanation in `README.md`
+- [X] T028 [US4] Add concise project structure, development and verification commands, progress status linked to `specs/001-generate-codelab/tasks.md`, terminology, CLaaT auto-download behavior, and symptom-cause-recovery troubleshooting in `README.md`
+- [X] T029 [US4] Run the beginner walkthrough with no outside explanation, correct every discovered hidden step, and record timing and evidence in `tests/evals/beginner-readme.md`
 
 **Checkpoint**: README가 코드와 같은 완료 조건을 충족하고 초보자 평가가 5분 목표를
 통과한다.
@@ -195,14 +195,14 @@ reference를 호출할 수 없으며 스토리 참조 파일을 추가할 준비
 
 **Entry Condition**: 목표로 하는 모든 사용자 스토리의 Checkpoint가 완료됐다.
 
-- [ ] T030 Add path traversal, symlink/reparse-point escape, untrusted lock host, executable-in-use, interrupted download, and concurrent bootstrap cases in `tests/unit/Ensure-Claat.Tests.ps1`
-- [ ] T031 Add corrupt source, oversized source, shell metacharacter path, failed staging, local-asset reference, and atomic prior-output preservation cases in `tests/integration/Export-Codelab.Tests.ps1`
-- [ ] T032 Run the official v2.2.6 Windows x64 binary against `tests/fixtures/minimal-codelab.md` and record verified `index.html`, `codelab.json`, title, step names, tool hash, and source hash assertions in `tests/integration/Export-Codelab.Tests.ps1`
-- [ ] T033 Validate Windows PowerShell 5.1 and PowerShell 7 behavior and correct compatibility issues without global PATH changes in `scripts/Ensure-Claat.ps1` and `scripts/Export-Codelab.ps1`
-- [ ] T034 Add cached 1 MB and 30-step export timing checks for the 10-second target and first-download timing evidence for the 60-second target in `tests/integration/Performance.Tests.ps1`
-- [ ] T035 Execute every command and recovery path in `specs/001-generate-codelab/quickstart.md` from a clean Quick Start cache and update mismatched commands or expected signals in `specs/001-generate-codelab/quickstart.md`
-- [ ] T036 Audit generated Markdown and HTML for unresolved placeholders, secrets, author-only paths, broken local assets, and unnecessary dependencies and document the final checks in `tests/evals/artifact-quality.md`
-- [ ] T037 Re-run all Pester suites and Agent evaluations, then update completed/current/next status and verified commands in `README.md` and `specs/001-generate-codelab/tasks.md`
+- [X] T030 Add path traversal, symlink/reparse-point escape, untrusted lock host, executable-in-use, interrupted download, and concurrent bootstrap cases in `tests/unit/Ensure-Claat.Tests.ps1`
+- [X] T031 Add corrupt source, oversized source, shell metacharacter path, failed staging, local-asset reference, and atomic prior-output preservation cases in `tests/integration/Export-Codelab.Tests.ps1`
+- [X] T032 Run the official v2.2.6 Windows x64 binary against `tests/fixtures/minimal-codelab.md` and record verified `index.html`, `codelab.json`, title, step names, tool hash, and source hash assertions in `tests/integration/Export-Codelab.Tests.ps1`
+- [X] T033 Validate Windows PowerShell 5.1 and PowerShell 7 behavior and correct compatibility issues without global PATH changes in `scripts/Ensure-Claat.ps1` and `scripts/Export-Codelab.ps1`
+- [X] T034 Add cached 1 MB and 30-step export timing checks for the 10-second target and first-download timing evidence for the 60-second target in `tests/integration/Performance.Tests.ps1`
+- [X] T035 Execute every command and recovery path in `specs/001-generate-codelab/quickstart.md` from a clean Quick Start cache and update mismatched commands or expected signals in `specs/001-generate-codelab/quickstart.md`
+- [X] T036 Audit generated Markdown and HTML for unresolved placeholders, secrets, author-only paths, broken local assets, and unnecessary dependencies and document the final checks in `tests/evals/artifact-quality.md`
+- [X] T037 Re-run all Pester suites and Agent evaluations, then update completed/current/next status and verified commands in `README.md` and `specs/001-generate-codelab/tasks.md`
 
 **Final Checkpoint**: README부터 실제 `index.html`까지 깨끗한 시작 상태에서 재현되고,
 헌법의 일곱 품질 게이트와 모든 Success Criteria에 대한 증거가 존재한다.

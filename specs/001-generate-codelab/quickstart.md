@@ -8,16 +8,16 @@ HTML Codelab까지 전체 흐름을 검증하는 절차다. 각 단계는 실행
 
 | Step | Outcome | Status Before Run |
 |------|---------|-------------------|
-| 1 | 환경과 추적 파일 확인 | 예정 |
-| 2 | 지정 버전 CLaaT 자동 준비 | 예정 |
-| 3 | 검증된 캐시 재사용 | 예정 |
-| 4 | Markdown fixture를 HTML로 변환 | 예정 |
-| 5 | 최종 HTML과 단계 구조 확인 | 예정 |
-| 6 | 자동 복구와 테스트 확인 | 예정 |
+| 1 | 환경과 추적 파일 확인 | 완료 |
+| 2 | 지정 버전 CLaaT 자동 준비 | 완료 |
+| 3 | 검증된 캐시 재사용 | 완료 |
+| 4 | Markdown fixture를 HTML로 변환 | 완료 |
+| 5 | 최종 HTML과 단계 구조 확인 | 완료 |
+| 6 | 자동 복구와 테스트 확인 | 완료 |
 
-**Current step**: 1
+**Current step**: 완료
 
-**Next action**: 저장소 루트에서 필수 파일을 확인한다.
+**Next action**: 필요할 때 같은 명령으로 회귀 검증한다.
 
 **Blocker**: 없음
 
@@ -42,7 +42,7 @@ Get-Item .\scripts\Export-Codelab.ps1
 Get-Item .\tests\fixtures\minimal-codelab.md
 ```
 
-**성공 신호**: PowerShell 버전과 네 파일의 경로가 오류 없이 표시된다.
+**성공 신호**: PowerShell 버전과 다섯 파일의 경로가 오류 없이 표시된다.
 
 **문제가 생기면**:
 
@@ -120,7 +120,7 @@ Get-Item -LiteralPath (Join-Path (Split-Path $EntryHtml) 'codelab.json')
 
 **성공 신호**:
 
-- 상태 `완료`가 표시된다.
+- `-PassThru`를 사용했으므로 진입 파일의 절대 경로 한 줄이 표시된다.
 - 진입 파일이 `dist\codelabs\quickstart\minimal-codelab\index.html`에 존재한다.
 - 같은 디렉터리에 `codelab.json`과 CLaaT가 만든 형제 자산이 존재한다.
 
@@ -172,7 +172,7 @@ $Recovered = powershell -NoProfile -ExecutionPolicy Bypass -File `
 
 ## Maintainer Test Suite
 
-Pester 5가 준비된 개발 환경에서는 다음을 실행한다. Pester는 최종 사용자의 Codelab 생성에
+Pester 3.4 이상이 준비된 개발 환경에서는 다음을 실행한다. Pester는 최종 사용자의 Codelab 생성에
 필요한 의존성이 아니다.
 
 ```powershell
@@ -206,3 +206,10 @@ foreach ($Target in $Targets) {
 
 **최종 완료 신호**: 별도 CLaaT 설치 없이 자동 준비, 캐시 재사용, Markdown → HTML 변환,
 HTML 구조 확인과 누락 파일 복구를 모두 재현했다.
+
+## Verified run
+
+2026-07-15에 Windows PowerShell 5.1과 PATH를 바꾸지 않은 portable PowerShell 7.6.2에서
+준비와 변환을 검증했다. 깨끗한 성능 캐시의 첫 다운로드는 23.946초, 약 1 MB 원본 변환은
+0.450초, 30단계 변환은 0.165초였다. 공식 CLaaT SHA-256, 내부 버전, HTML 제목과 두 단계,
+`codelab.json`, 누락 실행 파일의 자동 복구가 모두 기대값과 일치했다.

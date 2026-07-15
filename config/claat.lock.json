@@ -1,0 +1,10 @@
+{
+  "name": "claat",
+  "releaseTag": "v2.2.6",
+  "platform": "windows-amd64",
+  "assetName": "claat-windows-amd64.exe",
+  "downloadUrl": "https://github.com/googlecodelabs/tools/releases/download/v2.2.6/claat-windows-amd64.exe",
+  "sizeBytes": 9737216,
+  "sha256": "e6883d05e93c4816e1ed64b797aaaa94af652a51a3826ed477fb14be0ce79379",
+  "reportedVersion": "2.2.5-2023-06-15T18:32:06Z-872cbcf"
+}
