@@ -19,11 +19,11 @@ CLaaT를 별도로 설치하거나 PATH를 수정하지 않는다.
 
 <!-- tasks.md 생성 후에는 tasks.md가 작업 단위 상태의 기준이다. -->
 
-**Current Phase**: Phase 1 설계 완료
+**Current Phase**: Phase 2 작업 생성 완료
 
-**Current Outcome**: Markdown → CLaaT → HTML 변환 및 자동 도구 준비 계약 확정
+**Current Outcome**: `tasks.md`에 37개 구현·검증 작업과 스토리별 Checkpoint 확정
 
-**Next Action**: `/speckit-tasks`로 구현 작업 생성
+**Next Action**: `/speckit-implement`로 T001부터 구현 시작
 
 **Blockers**: 없음
 
@@ -31,7 +31,7 @@ CLaaT를 별도로 설치하거나 PATH를 수정하지 않는다.
 |-------|---------|-----------------|----------------|--------|
 | 0. 조사 | CLaaT 버전·자산·무결성 기준 확정 | 승인된 spec.md 존재 | 모든 기술 미결정 사항 해소 | 완료 |
 | 1. 설계 | 데이터 모델·계약·검증 경로 확정 | research.md 완료 | 설계 산출물 상호 일치 | 완료 |
-| 2. 작업 생성 | 실행 가능한 tasks.md 생성 | 설계 게이트 통과 | 모든 요구사항이 작업에 매핑 | 예정 |
+| 2. 작업 생성 | 실행 가능한 tasks.md 생성 | 설계 게이트 통과 | 모든 요구사항이 작업에 매핑 | 완료 |
 | 3. 구현 | Agent 워크플로와 변환 도구 구현 | tasks.md 승인 | 단위·통합 테스트 통과 | 예정 |
 | 4. 검증 | 초보자 Quick Start와 실제 HTML 검증 | 구현 완료 | 헌법 품질 게이트 증거 확보 | 예정 |
 
