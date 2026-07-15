@@ -10,6 +10,23 @@
 
 [Extract from feature spec: primary requirement + technical approach from research]
 
+## Progress Overview
+
+<!-- Keep this summary current. tasks.md is the source of truth for task-level status. -->
+
+**Current Phase**: [phase name and number]
+
+**Current Outcome**: [what is being completed now]
+
+**Next Action**: [single next action]
+
+**Blockers**: [None, or blocker with owner and unblock condition]
+
+| Phase | Outcome | Entry Condition | Done Condition | Status |
+|-------|---------|-----------------|----------------|--------|
+| [1. Phase name] | [observable result] | [required starting state] | [verification] | 예정 |
+| [2. Phase name] | [observable result] | [required prior result] | [verification] | 예정 |
+
 ## Technical Context
 
 <!--
@@ -40,7 +57,19 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **학습자 여정**: 대상 학습자, 시작 지식, 핵심 학습 결과와 완료 상태가 정의되어 있는가?
+- **진행 가시성**: 전체 단계, 현재 단계, 완료 조건, 다음 행동과 차단 요소가 한눈에 보이며
+  `tasks.md`가 상세 상태의 기준으로 지정되어 있는가?
+- **한 단계, 한 목적**: 필수 경로가 목적별 단계로 나뉘고 각 단계에 행동과 확인 신호가
+  있는가?
+- **실행 가능성**: 모든 명령과 코드를 깨끗한 시작 상태에서 검증할 방법과 실행 위치가
+  정의되어 있는가?
+- **초보자 문서**: README의 목적, 대상, 준비, 빠른 시작, 구조, 검증, 문제 해결, 현재
+  상태와 다음 단계가 계획되어 있는가?
+- **가벼움과 복구**: 각 의존성이 필요하며 주요 실패 지점에 안전한 복구 절차가 있는가?
+
+위 항목의 위반은 아래 Complexity Tracking에 학습자 영향과 더 단순한 대안을 채택하지
+못한 이유를 기록해야 한다.
 
 ## Project Structure
 

@@ -1,50 +1,134 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+- Version change: template -> 1.0.0
+- Modified principles: none (initial ratification)
+- Added principles:
+  - I. 학습자 여정 우선
+  - II. 진행 상태는 한눈에
+  - III. 한 단계, 한 목적
+  - IV. 복사하고, 실행하고, 확인
+  - V. 초보자 문서도 제품의 일부
+  - VI. 가벼움을 기본값으로
+  - VII. 실패도 학습 경로의 일부
+- Added sections:
+  - Codelab 및 문서 산출물 기준
+  - 생성 및 검토 워크플로
+- Removed sections: none
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/spec-template.md
+  - ✅ .specify/templates/tasks-template.md
+- Runtime guidance reviewed:
+  - ℹ️ README.md, docs/quickstart.md, AGENTS.md not present
+- Command guidance reviewed:
+  - ✅ .agents/skills/speckit-*/SKILL.md
+- Follow-up TODOs: none
+-->
+# Keenel Codelab Agent Harness Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 학습자 여정 우선
+Codelab은 구현자의 지식 구조가 아니라 학습자가 실제로 따라가는 순서로 구성해야 한다.
+모든 산출물은 대상 학습자, 시작 전 지식, 완료 후 얻는 결과를 명시해야 하며, 각 단계는
+학습자가 지금 무엇을 왜 하는지 이해할 수 있어야 한다. 내부 기능의 완전성보다 학습자의
+첫 성공 경험을 우선한다. 이 원칙은 Codelab이 문서가 아니라 안내받는 학습 경험이기
+때문이다.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. 진행 상태는 한눈에
+개발 계획과 작업 목록은 전체 단계, 현재 단계, 완료된 결과, 다음 행동, 차단 요소를 한
+화면에서 파악할 수 있게 표시해야 한다. 상태는 `예정`, `진행 중`, `차단됨`, `완료` 중
+하나를 사용하고, 의미 있는 변경 직후 갱신해야 한다. 각 단계는 진입 조건과 완료 조건을
+명시하고 작업은 해당 단계와 추적 가능하게 연결해야 한다. 상태를 여러 파일에 서로 다른
+내용으로 중복 기록해서는 안 되며, `tasks.md`를 상세 진행 상태의 기준으로 삼고 README는
+이를 요약하거나 연결한다.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. 한 단계, 한 목적
+각 단계는 하나의 관찰 가능한 목적만 가져야 하며, 행동, 짧은 설명, 완료 확인의 순서로
+작성해야 한다. 필수 경로에서 선택 분기와 선행 설명을 최소화하고, 심화 내용은 기본
+경로와 분리해야 한다. 앞 단계의 결과는 다음 단계의 분명한 출발점이어야 한다. 이 원칙은
+인지 부하를 낮추고 학습자가 현재 위치를 잃지 않게 한다.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. 복사하고, 실행하고, 확인
+모든 명령과 코드는 그대로 복사해 실행할 수 있어야 한다. 실행 위치, 필요한 입력, 기대
+결과 또는 눈으로 확인할 신호를 함께 제공해야 하며, 숨은 수동 작업이나 작성자 환경에만
+존재하는 상태에 의존해서는 안 된다. 기본 경로는 비밀 정보 노출이나 파괴적 작업을
+요구해서는 안 된다. 검증되지 않은 실행 예시는 Codelab에 포함할 수 없다.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. 초보자 문서도 제품의 일부
+저장소 루트의 README와 주요 사용 안내는 초보자가 별도 설명 없이 시작할 수 있도록
+작성해야 한다. README는 프로젝트의 목적, 대상 사용자, 얻을 결과, 사전 준비, 가장 짧은
+시작 방법, 디렉터리 안내, 개발·검증 방법, 문제 해결, 현재 상태와 다음 단계를 이 순서에
+가깝게 제공해야 한다. 전문 용어와 약어는 처음 사용할 때 쉬운 말로 설명하고, 명령마다
+실행 위치와 성공 신호를 표시해야 한다. 문서 검토는 코드 검토와 동일한 완료 조건이다.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### VI. 가벼움을 기본값으로
+학습 목표 달성에 직접 필요하지 않은 도구, 의존성, 추상화, 이론 설명은 기본 경로에서
+제외해야 한다. 새 개념과 파일 수는 필요한 최소로 유지하고, 기존 도구로 충분하면 새
+도구를 추가하지 않는다. 복잡성을 추가할 때는 학습자에게 주는 구체적 가치와 더 단순한
+대안을 사용하지 못하는 이유를 계획에 기록해야 한다.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### VII. 실패도 학습 경로의 일부
+오류가 예상되는 지점에는 대표 증상, 가능한 원인, 짧은 복구 절차를 제공해야 한다.
+각 주요 단계는 재실행해도 안전하거나, 다시 시작할 수 있는 명확한 체크포인트를 가져야
+한다. 오류 메시지를 숨기거나 단순히 "다시 시도"하라고 안내해서는 안 된다. 학습자는
+실패 후에도 자신의 위치와 다음 행동을 알 수 있어야 한다.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Codelab 및 문서 산출물 기준
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+모든 Codelab 파일은 다음 정보를 포함해야 한다.
+
+- 제목, 대상 학습자, 하나의 핵심 학습 결과, 사전 준비 사항, 예상 소요 시간을 첫 실행
+  전에 제시한다.
+- 시작부터 최종 결과 확인까지 이어지는 필수 경로와 전체 단계 지도를 먼저 보여준다.
+- 각 단계는 단계 번호, 목적, 수행할 행동, 최소한의 이유 설명, 기대 결과 또는 확인 방법,
+  다음 단계를 포함한다.
+- 코드와 명령은 실행 위치와 함께 제공하고, 운영체제나 도구 차이가 결과를 바꾸면 그
+  차이를 명시한다.
+- 외부 링크는 보충 자료로만 사용하며, 필수 절차를 링크 뒤에 숨기지 않는다.
+- 최종 단계는 완성된 결과의 확인 방법과 다음에 시도할 가벼운 확장 하나를 제공한다.
+
+README와 사용자 안내 문서는 다음 기준을 충족해야 한다.
+
+- 첫 화면에서 프로젝트가 무엇인지, 누구를 위한 것인지, 현재 개발 단계가 무엇인지 알 수
+  있어야 한다.
+- 사전 준비와 빠른 시작은 초보자가 위에서 아래로 그대로 실행할 수 있는 순서여야 한다.
+- 명령, 파일 경로, 환경 변수의 목적과 성공 여부를 확인하는 방법을 함께 설명해야 한다.
+- 프로젝트 구조는 중요한 디렉터리와 파일만 트리 또는 짧은 목록으로 설명해야 한다.
+- 흔한 오류는 증상, 원인, 해결 순서로 기록하고 해결되지 않을 때 도움을 요청할 위치를
+  안내해야 한다.
+- 문서와 실제 동작이 달라지는 변경은 같은 작업 범위에서 함께 수정해야 한다.
+
+## 생성 및 검토 워크플로
+
+명세는 대상 학습자, 학습 결과, 시작 상태, 완료 상태, 초보자 문서 요구와 독립적으로
+검증 가능한 학습 여정을 정의해야 한다. 계획은 전체 단계 지도, 단계별 상태와 진입·완료
+조건, 확인 신호, 예상 실패와 복구 방법, 문서 갱신 범위, 추가 복잡성의 근거를 포함해야
+한다. 작업은 단계와 사용자 여정에 연결하고, Codelab·README 작성과 명령·코드 실행
+검증을 별도 작업으로 식별해야 한다.
+
+완료 검토에서는 다음 품질 게이트를 모두 통과해야 한다.
+
+1. 대상 학습자의 가정된 지식만으로 README부터 최종 단계까지 진행할 수 있다.
+2. 전체, 현재, 완료, 다음, 차단 상태와 각 단계의 완료 조건을 한눈에 확인할 수 있다.
+3. 모든 명령과 코드는 문서에 명시된 깨끗한 시작 상태에서 실행 검증되었다.
+4. 각 단계에는 관찰 가능한 완료 신호가 있고 주요 실패 지점에는 복구 경로가 있다.
+5. 필수 경로에 학습 목표와 무관한 의존성, 분기, 설명이 없다.
+6. README와 관련 안내가 실제 동작과 일치하며 초보자 검토 기준을 충족한다.
+7. 산출물에는 미해결 플레이스홀더, 작성자 전용 경로, 비밀 정보가 없다.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+이 헌법은 Codelab 생성과 관련된 다른 관행 및 템플릿보다 우선한다. 모든 명세, 계획,
+작업 목록, README와 변경 검토는 헌법 준수 여부를 확인해야 한다. 원칙 위반은 구현 편의를
+이유로 묵인할 수 없으며, 불가피한 예외는 범위, 학습자 영향, 검토 기한과 더 단순한
+대안을 채택하지 못한 이유를 계획의 Complexity Tracking에 기록해야 한다.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+헌법 개정안은 변경 이유, 영향을 받는 템플릿과 기존 Codelab의 이행 방법을 함께 제시해야
+한다. 승인을 받은 개정은 의존 템플릿과 지침에 같은 변경으로 반영한다. 버전은 의미적
+버전 규칙을 따른다. 원칙의 제거 또는 호환되지 않는 재정의는 MAJOR, 새 원칙이나 실질적
+확장은 MINOR, 의미를 바꾸지 않는 명료화는 PATCH를 올린다. 각 기능 계획은 설계 전과
+설계 후에 Constitution Check를 수행하며, 완료 검토자는 위 품질 게이트의 증거를
+확인해야 한다.
+
+**Version**: 1.0.0 | **Ratified**: 2026-07-15 | **Last Amended**: 2026-07-15

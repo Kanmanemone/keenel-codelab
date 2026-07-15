@@ -8,6 +8,38 @@
 
 **Input**: User description: "$ARGUMENTS"
 
+## Learner and Documentation Experience *(mandatory)*
+
+**Target Learner**: [Who follows this Codelab and what they already know]
+
+**Learning Outcome**: [One observable result the learner will achieve]
+
+**Starting State**: [Tools, files, accounts, and environment before step 1]
+
+**Completion State**: [Final result and how the learner recognizes it]
+
+**Prerequisites**: [Minimum preparation; use "None" when applicable]
+
+**Estimated Time**: [Realistic time for the target learner]
+
+### Essential Path and Progress
+
+1. **[Step purpose]**: [Entry condition] -> [Action] -> [Observable done condition]
+2. **[Step purpose]**: [Entry condition] -> [Action] -> [Observable done condition]
+
+**Progress Display**: [How overall, current, completed, next, and blocked states are shown]
+
+### Beginner Documentation
+
+**README Journey**: [Purpose -> audience -> prerequisites -> quickstart -> structure ->
+development/verification -> troubleshooting -> status/next steps]
+
+**Terms to Explain**: [Terms and abbreviations that need plain-language definitions]
+
+**Recovery Points**:
+
+- **[Likely symptom]**: [Likely cause] -> [Shortest safe recovery]
+
 ## User Scenarios & Testing *(mandatory)*
 
 <!--
@@ -92,6 +124,10 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
+- **FR-006**: System MUST expose overall, current, completed, next, and blocked development states
+- **FR-007**: Generated README MUST let a target beginner complete the quickstart without hidden steps
+- **FR-008**: Every documented command MUST identify its execution location and success signal
+- **FR-009**: Every development phase MUST define entry and observable completion conditions
 
 *Example of marking unclear requirements:*
 
